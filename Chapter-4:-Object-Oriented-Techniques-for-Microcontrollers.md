@@ -45,6 +45,7 @@ private:
   const port_type port;
   const bval_type bval;
 };
+```
 * Virtual functions are override functions that can have different implementations in each child class.
 * In general, the destructor of a derived class should be virtual. This ensures that the proper derived class destructor is called when destroying an object via a base class pointer.
 * The constructor here is protected. As such it cannot be called from any other parts of the program except classes derived from led_base. This makes sense because led_base is intended to be just that, a base class. No one is actually supposed to create instances of led_base. Even if someone tried, the compiler would forbid it.
