@@ -61,3 +61,30 @@ public:
 }
 ```
 * The **explicit** keyword on the constructor ensures that the constructor can only be used if the input parameters are supplied and prevents potential unintended automatic compiler conversion of the class to another type.
+
+# 4.3 Inheritance
+```C++
+class led_port : public led_base
+{
+  // ...
+}
+```
+* A derived class inhertis data members and methods from the base class and can use them subject to access control (public / protected is ok. Private is not visible).
+
+# 4.4 Dynamic Polymorphism
+```C++
+void led_toggler(led_base* led)
+{
+  // use dynamic polymorphism to toggle a base class pointer
+  led->toggle();
+}
+
+void do_something()
+{
+  led_toggler(&led0); // Toggle an led_port
+  led_toggler(&led1); // Toggle an led_port
+  led_toggler(&led2); // Toggle an led_pwd
+  led_toggler(&led3); // Toggle an led_pwd
+}
+```
+* 
