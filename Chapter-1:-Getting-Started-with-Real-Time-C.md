@@ -10,7 +10,7 @@ led(const port_type p,
 ```
 * Constant members _must_ be initialized in the constructor initialization list. Non-constant member variables should be.
 * Order of variables should be identical to their order of appearance in the class definition because the compiler initializes them in that order.
-* A constructor initialization list **must** for the following:
+* A constructor initialization list **must** be used for the following:
 1. Initialization of non-static const data members
 2. Initialization of reference members
 3. Initialization of member objects which don't have a default constructor
