@@ -10,6 +10,14 @@ led(const port_type p,
 ```
 * Constant members _must_ be initialized in the constructor initialization list. Non-constant member variables should be.
 * Order of variables should be identical to their order of appearance in the class definition because the compiler initializes them in that order.
+* A constructor initialization list **must** for the following:
+1. Initialization of non-static const data members
+2. Initialization of reference members
+3. Initialization of member objects which don't have a default constructor
+4. Initialization of bass class members
+5. When the constructor's name is the same as a data member
+6. For performance reasons  
+[[ https://www.geeksforgeeks.org/when-do-we-use-initializer-list-in-c/ ]]
 
 Scope resolution operator (::) is new to C++. In this case it would be used if the class definition is placed in a separate file (such as the cpp file).
 ```C++
