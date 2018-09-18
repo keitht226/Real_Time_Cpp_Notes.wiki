@@ -25,6 +25,7 @@ T1 add(const T1& a, const T2& b)
 }
 
 double d = add(1.1, 2); // OK, 3.1 double
+```
 
 # 5.2 Template Scalability, Code Re-Use and Efficiency
 * Templates are not necessarily expanded inline and explicitly declaring them as **inline** will only serve as a recommendation to the compiler.
