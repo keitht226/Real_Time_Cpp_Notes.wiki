@@ -87,4 +87,3 @@ void do_something()
   led_toggler(&led3); // Toggle an led_pwd
 }
 ```
-* 
