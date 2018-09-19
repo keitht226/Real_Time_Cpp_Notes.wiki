@@ -122,3 +122,35 @@ soemthing_else* p_else = factor<something_else>(pool, 12, 34);
 ```
 * The parameter pack is unpacked at compile time trading compilation effort for improved runtime efficiency.
 
+# 5.10 Template Metaprogramming
+* Using templates at compile time to do work that may otherwise need to be done during runtime. 
+* Classic example is the factorial function: N! = N(N-1) ... 2 * 1.
+```C+++
+template<const std::uint32_t N>
+struct factorial
+{
+  // Multiply N * (N - 1U) with template recursion
+  static constexpr std::uint32_t value = N * factorial<N - 1U>::value;
+};
+
+template<>
+struct factorial<0U>
+{
+  // Zero'th specialization terminate teh recursion.
+  static constexpr std::uint32_t value = 1U;
+};
+```
+
+5.11 Tuples and Generic Metaprogramming
+* std::tuple is one of the most versatile templates added to the standard library. It's a generalization of std::pair to triple, quadruple, etc.
+* Unlike other stl containers, a tuple can contain multiple types of objects.
+* Use std::get<0>(tuple_name) to access elements.
+* std::tuple_size returns the number of objects in a tuple-type as a compile-time constant.
+
+5.15 Variable templates
+* template classes and functions exist in C++11. In C++14 you can also have template variables.
+```C++
+template<typename T>
+T prime_number = T(541);
+std::uint16_t p = prime_number<std::uint16_t>;
+```
